@@ -419,11 +419,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         before_path = args.before.resolve()
         after_path = args.after.resolve()
         output_path = args.output.resolve()
-        if output_path in {before_path, after_path}:
-            raise ValueError("report output must not overwrite scan evidence")
+        policy_path = args.policy.resolve()
+        inputs = (before_path, after_path, policy_path)
+        if output_path in inputs or (
+            output_path.exists() and any(output_path.samefile(path) for path in inputs)
+        ):
+            raise ValueError("report output must not replace evidence or policy")
         before = load_evidence(before_path)
         after = load_evidence(after_path)
-        policy = load_policy(args.policy.resolve())
+        policy = load_policy(policy_path)
         rows, passed = compare_evidence(before, after, policy)
         atomic_write(output_path, render_report(before, after, policy, rows, passed))
         print(json.dumps({"output": str(args.output), "validation": passed}))
