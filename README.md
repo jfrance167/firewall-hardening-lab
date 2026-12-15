@@ -157,6 +157,8 @@ secondary recovery path. The pre-lab VM snapshot provides a final rollback.
 
 ## Demonstrate report generation
 
+Use a distinct report path. The comparison command rejects aliases of either evidence file or the policy file with status 2.
+
 The included files are synthetic and exist only to exercise the report path:
 
 ```powershell
